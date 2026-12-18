@@ -1,3 +1,21 @@
-from django.shortcuts import render
-
+from django.shortcuts import render , redirect , get_object_or_404
+from .models import Task
+def home(request):
+    if request.method=='POST':
+        title=request.POST.get('title')
+        description=request.POST.get('description')
+        is_done=request.POST.get('is_done')=='True'
+        Task.objects.create(title=title , description=description , is_done=is_done)
+        return redirect('home')
+    tasks=Task.objects.all()
+    return render(request,'tasks/home.html', {'tasks':tasks , 'count':len(tasks)})
+def delete_task(request,task_id):
+    if request.method=='POST':
+        task=get_object_or_404(Task,id=task_id)
+        task.delete()
+    return redirect('home')
 # Create your views here.
+
+
+
+

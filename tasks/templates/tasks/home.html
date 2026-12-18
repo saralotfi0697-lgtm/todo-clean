@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>TODO</title>
+    </head>
+    <body>
+        <h1>لیست کارهای روزانه من</h1>
+        <h2>کارهای روزانه و اطلاعات مربوط به آنها را اینجا مینویسم</h2>
+        <h3>تعداد کارها:{{count}}</h3>
+        <ul>{% for i in tasks %}
+            <li>
+                {{i.title}}
+                <form method="post" , action="/tasks/delete/{{i.id}}/">
+                {%csrf_token%}
+                <button type="submit">Delete</button>
+                </form>
+                {% if i.is_done %}
+                ✅
+                {%else%}
+                ❌
+                {%endif%}
+                <br>
+                {{i.description}}
+            
+            </li>
+            {%endfor%}
+        </ul>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" , name="title" , placeholder="title of task">
+            <input type="text" , name="description" , placeholder="description of task">
+            <input type="radio" , name="is_done" , value="True">✅
+            <input type="radio" , name="is_done" , value="False">❌
+            <button type="submit">Add</button>
+        </form>
+    </body>
+</html>
