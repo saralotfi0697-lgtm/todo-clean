@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>TODO</title>
+    </head>
+    <body>
+        <h1>ویرایش تسک</h1>
+        <form method="post">
+            {%csrf_token%}
+            <input type="text" , name="title" , value="{{task.title}}">
+            <button type="submit">Save</button>
+        </form>
+    </body>
+</html>

@@ -14,8 +14,17 @@ def delete_task(request,task_id):
         task=get_object_or_404(Task,id=task_id)
         task.delete()
     return redirect('home')
+def edit_task(request,task_id):
+    task=get_object_or_404(Task,id=task_id)
+    if request.method=='POST':
+        title=request.POST.get('title')
+        task.title=title
+        task.save()
+        return redirect('home')
+    return render(request,'tasks/edit.html',{'task':task})
 # Create your views here.
 
 
+        
 
 
