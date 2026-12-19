@@ -18,6 +18,10 @@ def edit_task(request,task_id):
     task=get_object_or_404(Task,id=task_id)
     if request.method=='POST':
         title=request.POST.get('title')
+        description=request.POST.get('description')
+        is_done=request.POST.get('is_done')=='True'
+        task.is_done=is_done
+        task.description=description
         task.title=title
         task.save()
         return redirect('home')

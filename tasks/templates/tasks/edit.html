@@ -8,7 +8,10 @@
         <h1>ویرایش تسک</h1>
         <form method="post">
             {%csrf_token%}
-            <input type="text" , name="title" , value="{{task.title}}">
+            <input type="text"   name="title"        value="{{task.title}}">
+            <input type="text"   name="description"  value="{{task.description}}">
+            <input type="radio"  name="is_done"      value="True"  {%if task.is_done%}checked{%endif%}    >✅
+            <input type="radio"  name="is_done"      value="False" {%if not task.is_done%}checked{%endif%}>❌
             <button type="submit">Save</button>
         </form>
     </body>
