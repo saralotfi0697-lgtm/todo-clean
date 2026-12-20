@@ -34,5 +34,9 @@
             <input type="radio" , name="is_done" , value="False">❌
             <button type="submit">Add</button>
         </form>
+        {% for i in messages %}
+       <p style="color:red">{{i}}</p> 
+        {% endfor %}
+        
     </body>
 </html>

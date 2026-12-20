@@ -14,5 +14,8 @@
             <input type="radio"  name="is_done"      value="False" {%if not task.is_done%}checked{%endif%}>❌
             <button type="submit">Save</button>
         </form>
+        {% for i in messages %}
+        <p style="color: red;">{{i}}</p>
+        {% endfor %}
     </body>
 </html>
