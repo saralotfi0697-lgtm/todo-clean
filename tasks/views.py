@@ -5,7 +5,9 @@ def home(request):
         title=request.POST.get('title')
         description=request.POST.get('description')
         is_done=request.POST.get('is_done')=='True'
-        Task.objects.create(title=title , description=description , is_done=is_done)
+        title=title.strip()
+        if title!="":
+            Task.objects.create(title=title , description=description , is_done=is_done)
         return redirect('home')
     tasks=Task.objects.all()
     return render(request,'tasks/home.html', {'tasks':tasks , 'count':len(tasks)})
@@ -22,7 +24,9 @@ def edit_task(request,task_id):
         is_done=request.POST.get('is_done')=='True'
         task.is_done=is_done
         task.description=description
-        task.title=title
+        title=title.strip()
+        if title!="":
+            task.title=title
         task.save()
         return redirect('home')
     return render(request,'tasks/edit.html',{'task':task})
