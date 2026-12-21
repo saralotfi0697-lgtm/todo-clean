@@ -12,7 +12,12 @@ def home(request):
         else:
             messages.error(request , 'عنوان نباید خالی باشه!')
         return redirect('home')
+
+    
     tasks=Task.objects.all()
+    q=request.GET.get('q')
+    if q:
+        tasks=tasks.filter(title__icontains=q)
     return render(request,'tasks/home.html', {'tasks':tasks , 'count':len(tasks)})
 def delete_task(request,task_id):
     if request.method=='POST':
@@ -38,8 +43,4 @@ def edit_task(request,task_id):
             return redirect('edit_task',task_id=task.id)
     return render(request,'tasks/edit.html',{'task':task})
 # Create your views here.
-
-
-        
-
 
