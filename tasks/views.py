@@ -44,3 +44,4 @@ def edit_task(request,task_id):
     return render(request,'tasks/edit.html',{'task':task})
 # Create your views here.
 
+
