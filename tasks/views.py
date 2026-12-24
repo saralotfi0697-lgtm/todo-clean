@@ -1,6 +1,7 @@
 from django.shortcuts import render , redirect , get_object_or_404
 from .models import Task
 from django.contrib import messages
+from django.contrib.auth.forms import UserCreationForm
 def home(request):
     if request.method=='POST':
         title=request.POST.get('title')
@@ -42,6 +43,17 @@ def edit_task(request,task_id):
             messages.error(request,'عنوان نباید خالی باشه!')
             return redirect('edit_task',task_id=task.id)
     return render(request,'tasks/edit.html',{'task':task})
+def signup(request):
+    if request.method=='POST':
+        form=UserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('login')
+    else:
+        form=UserCreationForm()
+    return render(request,'registration/signup.html',{'form':form})
+    
+         
 # Create your views here.
 
 

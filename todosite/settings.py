@@ -127,3 +127,4 @@ MAILERS = {
     },
 }
 LOGIN_REDIRECT_URL = '/tasks/home/'
+LOGOUT_REDIRECT_URL='login'

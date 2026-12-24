@@ -41,6 +41,10 @@
             <input type="text" name="q">
             <button type="submit">Search</button>
         </form>
+        <form method="post" action="{% url 'logout' %}">
+            {%csrf_token%}
+            <button type="submit">Exit</button>
+        </form>
         
     </body>
 </html>
