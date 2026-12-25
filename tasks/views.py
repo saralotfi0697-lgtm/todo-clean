@@ -2,6 +2,8 @@ from django.shortcuts import render , redirect , get_object_or_404
 from .models import Task
 from django.contrib import messages
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.decorators import login_required
+@login_required
 def home(request):
     if request.method=='POST':
         title=request.POST.get('title')
@@ -9,13 +11,13 @@ def home(request):
         is_done=request.POST.get('is_done')=='True'
         title=title.strip()
         if title!="":
-            Task.objects.create(title=title , description=description , is_done=is_done)
+            Task.objects.create(title=title , description=description , is_done=is_done , user=request.user)
         else:
             messages.error(request , 'عنوان نباید خالی باشه!')
         return redirect('home')
 
     
-    tasks=Task.objects.all()
+    tasks=Task.objects.filter(user=request.user)
     q=request.GET.get('q')
     if q:
         tasks=tasks.filter(title__icontains=q)
