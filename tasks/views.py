@@ -22,13 +22,15 @@ def home(request):
     if q:
         tasks=tasks.filter(title__icontains=q)
     return render(request,'tasks/home.html', {'tasks':tasks , 'count':len(tasks)})
+@login_required
 def delete_task(request,task_id):
     if request.method=='POST':
-        task=get_object_or_404(Task,id=task_id)
+        task=get_object_or_404(Task,id=task_id,user=request.user)
         task.delete()
     return redirect('home')
+@login_required
 def edit_task(request,task_id):
-    task=get_object_or_404(Task,id=task_id)
+    task=get_object_or_404(Task,id=task_id,user=request.user)
     if request.method=='POST':
         title=request.POST.get('title')
         description=request.POST.get('description')
@@ -57,5 +59,4 @@ def signup(request):
     
          
 # Create your views here.
-
 

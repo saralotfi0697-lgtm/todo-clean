@@ -11,6 +11,7 @@
         <ul>{% for i in tasks %}
             <li>
                 {{i.title}}
+                <a href="{% url 'edit_task' i.id %}">Edit</a>
                 <form method="post" , action="/tasks/delete/{{i.id}}/">
                 {%csrf_token%}
                 <button type="submit">Delete</button>
